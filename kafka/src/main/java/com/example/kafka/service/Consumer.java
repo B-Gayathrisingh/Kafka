@@ -1,0 +1,13 @@
+package com.example.kafka.service;
+
+import org.springframework.kafka.annotation.KafkaListener;
+import org.springframework.stereotype.Service;
+
+@Service
+public class Consumer {
+
+    @KafkaListener(topics = "order-topic", groupId = "my_group")
+    public void consume(String message) {
+        System.out.println("Consumed message: " + message);
+    }
+}
